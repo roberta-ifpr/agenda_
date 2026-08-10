@@ -15,7 +15,7 @@ public class ContatoDAO {
     //Create
     public void salvarSemEndereco(Contato contato){
         String sqlContato = "INSERT INTO contatos(nome, celular,email) VALUES(?,?,?)";
-        Connection con = ConnectionFactory.getConnection();
+        Connection con = ConnectionSingleton.getInstance().getConnection();
         try {
             PreparedStatement psContato = con.prepareStatement(sqlContato);
             psContato.setString(1, contato.getNome());
@@ -30,7 +30,7 @@ public class ContatoDAO {
     } 
 
     public void salvar(Contato contato){
-        Connection con = ConnectionFactory.getConnection();
+        Connection con = ConnectionSingleton.getInstance().getConnection();
 
         //inserir o endereco primeiro
         String sqlEndereco = "INSERT INTO enderecos (rua,numero,cidade,estado) VALUES(?,?,?,?)";
@@ -70,7 +70,7 @@ public class ContatoDAO {
         List<Contato> contatos = new ArrayList<>();
         String sqlContato = 
         "SELECT * FROM contatos JOIN enderecos ON enderecos.id=contatos.id_endereco;";
-        Connection con = ConnectionFactory.getConnection();
+        Connection con = ConnectionSingleton.getInstance().getConnection();
         try {
             PreparedStatement ps = con.prepareStatement(sqlContato);
             ResultSet rs = ps.executeQuery();
